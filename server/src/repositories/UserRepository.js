@@ -3,6 +3,8 @@ import { AppError } from '../middlewares/errorHandler.js';
 
 // Código de PostgreSQL para violación de restricción UNIQUE
 const PG_UNIQUE_VIOLATION = '23505';
+// Sesión 12: ventana de enfriamiento (60 s) para evitar reenviar correos repetidos - bruno 02
+const REISSUE_COOLDOWN_SECONDS = 60;
 
 // El correo se guarda siempre en minúsculas (lo exige chk_users_email_lower de la Sesión 06)
 const normalizeEmail = (email) => email.trim().toLowerCase();
